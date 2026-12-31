@@ -1,7 +1,7 @@
 # A7 Dynamic Island
 
-A small Android overlay app with a dark, tap-to-expand island, live battery status,
-and shortcuts to Settings and the launcher.
+A small Android overlay app with a dark, animated island, live battery status,
+notification previews, and shortcuts to Settings and the launcher.
 
 ## Build
 
@@ -16,9 +16,14 @@ publishes it as the `a7-dynamic-island-debug-apk` artifact.
 ## Use
 
 Install and open the app, allow its display-over-other-apps permission, and tap
-**Start Dynamic Island**. Tap the compact island to expand it. **Minimize**
-collapses it, and **Dismiss** stops the overlay service. The foreground
-notification can also be used to return to the app.
+**Start Dynamic Island**. Notification previews are optional; enable notification
+access in Android Settings to show active and incoming notifications with their
+app icon and tap action. Notification content stays on-device.
+
+Tap the compact island to expand its battery card. Incoming notifications open
+the notification banner. Swipe up to minimize; swipe down or sideways to dismiss.
+Use the onboarding slider to adjust its top offset. The foreground notification
+can also be used to return to the app.
 
 The overlay permission is granted by Android in system settings; the app does
 not attempt to enable it programmatically.
