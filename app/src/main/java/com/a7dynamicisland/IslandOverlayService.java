@@ -9,6 +9,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageManager;
 import android.content.pm.ServiceInfo;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -374,7 +375,7 @@ public class IslandOverlayService extends Service {
         try {
             Drawable icon = getPackageManager().getApplicationIcon(data.packageName);
             notificationIcon.setImageDrawable(icon);
-        } catch (RuntimeException ignored) {
+        } catch (PackageManager.NameNotFoundException | RuntimeException ignored) {
             notificationIcon.setImageDrawable(null);
             notificationIcon.setBackground(roundedBackground(Color.rgb(48, 49, 60), dp(12)));
         }

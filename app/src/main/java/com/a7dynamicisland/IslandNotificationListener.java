@@ -2,6 +2,8 @@ package com.a7dynamicisland;
 
 import android.app.Notification;
 import android.app.PendingIntent;
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 import android.text.TextUtils;
@@ -126,7 +128,7 @@ public class IslandNotificationListener extends NotificationListenerService {
         try {
             return getPackageManager().getApplicationLabel(
                     getPackageManager().getApplicationInfo(packageName, 0)).toString();
-        } catch (RuntimeException ignored) {
+        } catch (PackageManager.NameNotFoundException | RuntimeException ignored) {
             return packageName == null ? "Notification" : packageName;
         }
     }
